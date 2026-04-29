@@ -1,0 +1,154 @@
+import { useState } from "react";
+import { StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from "react-native";
+
+export default function HomeScreen() {
+  const [weight, setWeight] = useState("");
+  const [day, setDay] = useState("");
+  const [extra, setExtra] = useState(true);
+
+  const calculate = () => {
+    const w = parseFloat(weight);
+    const d = parseInt(day);
+
+    if (!w || !d) return null;
+
+    let perKg;
+
+    if (w < 1.5) {
+      if (d === 1) perKg = 80;
+      else if (d === 2) perKg = 100;
+      else if (d === 3) perKg = 110;
+      else if (d === 4) perKg = 120;
+      else perKg = Math.min(120 + (d - 4) * 10, 180);
+    } else {
+      if (d === 1) perKg = 60;
+      else if (d === 2) perKg = 80;
+      else if (d === 3) perKg = 100;
+      else if (d === 4) perKg = 110;
+      else if (d === 5) perKg = 120;
+      else perKg = Math.min(120 + (d - 5) * 10, 180);
+    }
+
+    let total = w * perKg;
+    let hourly = total / 24;
+
+    if (extra) hourly *= 1.1;
+
+    const isValidWeight = () => {
+    const w = parseFloat(weight);
+    return w >= 0.5 && w <= 5;
+    };
+    
+    return {
+      perKg,
+      total: total.toFixed(2),
+      hourly: hourly.toFixed(2),
+    };
+  };
+
+  const result = calculate();
+
+  return (
+  <View style={styles.container}>
+    <Text style={styles.title}>NICU Fluid Calculator</Text>
+
+    <Text>Birth Weight (kg)</Text>
+    <TextInput
+      style={styles.input}
+      keyboardType="numeric"
+      value={weight}
+      onChangeText={setWeight}
+    />
+
+    <Text>Day of Life</Text>
+
+    <View style={{ flexDirection: "row", flexWrap: "wrap", marginBottom: 10 }}>
+      {[1,2,3,4,5,6,7,8,9,10,11].map((d) => (
+        <TouchableOpacity
+          key={d}
+          style={{
+            paddingVertical: 12,
+            paddingHorizontal: 14,
+            borderRadius: 10,
+            margin: 4,
+            minWidth: 45,
+            alignItems: "center",
+            backgroundColor: day == d ? "#2563eb" : "#e5e7eb",
+          }}
+          onPress={() => setDay(d)}
+        >
+          <Text
+            style={{
+              color: day == d ? "white" : "black",
+              fontWeight: "600",
+            }}
+          >
+            {d}
+          </Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+
+    <View style={styles.switchRow}>
+      <Text>Add 10% extra fluids</Text>
+      <Switch value={extra} onValueChange={setExtra} />
+    </View>
+
+    <View style={styles.result}>
+      {!weight ? (
+        <Text>-</Text>
+      ) : parseFloat(weight) < 0.5 || parseFloat(weight) > 5 ? (
+        <Text style={{ color: "red" }}>
+          Invalid weight (0.5–5 kg)
+        </Text>
+      ) : result ? (
+        <>
+          <Text>{parseFloat(result.perKg).toFixed(1)} mL/kg/day</Text>
+          <Text>{parseFloat(result.total).toFixed(1)} mL/day</Text>
+          <Text style={styles.hourly}>
+            {parseFloat(result.hourly).toFixed(1)} mL/hr
+          </Text>
+        </>
+      ) : (
+        <Text>-</Text>
+      )}
+    </View>
+  </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: "#ffffff",
+  },
+  title: {
+    fontSize: 22,
+    fontWeight: "bold",
+    color: "#2563eb",
+    marginBottom: 20,
+  },
+  input: {
+    borderWidth: 1,
+    padding: 10,
+    marginVertical: 10,
+    borderRadius: 10,
+  },
+  switchRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginVertical: 15,
+  },
+  result: {
+    marginTop: 20,
+    padding: 15,
+    backgroundColor: "#fce7f3",
+    borderRadius: 10,
+  },
+  hourly: {
+    fontSize: 20,
+    fontWeight: "bold",
+    color: "#db2777",
+  },
+});
