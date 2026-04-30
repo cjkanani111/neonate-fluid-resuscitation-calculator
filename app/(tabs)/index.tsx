@@ -17,14 +17,14 @@ export default function HomeScreen() {
 
   const isValidWeight = () => {
     const w = parseFloat(weight);
-    return w >= 0.5 && w <= 5;
+    return !isNaN(w) && w >= 0.5 && w <= 5;
   };
 
   const calculate = () => {
     const w = parseFloat(weight);
-    const d = parseInt(day);
+    const d = day;
 
-    if (!w || !d || !isValidWeight()) return null;
+    if (isNaN(w) || !d || !isValidWeight()) return null;
 
     let perKg;
 
@@ -43,15 +43,18 @@ export default function HomeScreen() {
       else perKg = Math.min(120 + (d - 5) * 10, 180);
     }
 
-    let total = w * perKg;
-    let hourly = total / 24;
+    const baseTotal = w * perKg;
+    let ivHourly = baseTotal / 24;
 
-    if (extra) hourly *= 1.1;
+    if (extra) ivHourly *= 1.1;
+
+    const feed2Hourly = baseTotal / 12;
 
     return {
       perKg,
-      total: total.toFixed(2),
-      hourly: hourly.toFixed(2),
+      total: baseTotal,
+      ivHourly,
+      feed2Hourly,
     };
   };
 
@@ -159,10 +162,19 @@ export default function HomeScreen() {
             </Text>
           ) : result ? (
             <>
-              <Text>{parseFloat(result.perKg).toFixed(1)} mL/kg/day</Text>
-              <Text>{parseFloat(result.total).toFixed(1)} mL/day</Text>
+              <Text>{result.perKg.toFixed(1)} mL/kg/day</Text>
+              <Text>{result.total.toFixed(1)} mL/day</Text>
+
+              <Text style={styles.outputLabel}>IV Rate (Hourly)</Text>
               <Text style={styles.hourly}>
-                {parseFloat(result.hourly).toFixed(1)} mL/hr
+                {result.ivHourly.toFixed(1)} mL/hr
+              </Text>
+
+              <Text style={styles.outputLabel}>
+                Feed Volume (2-Hourly)
+              </Text>
+              <Text style={styles.feedVolume}>
+                {result.feed2Hourly.toFixed(1)} mL/feed
               </Text>
             </>
           ) : (
@@ -245,10 +257,19 @@ const styles = StyleSheet.create({
     backgroundColor: "#fce7f3",
     borderRadius: 10,
   },
+  outputLabel: {
+    marginTop: 12,
+    fontWeight: "600",
+  },
   hourly: {
     fontSize: 20,
     fontWeight: "bold",
     color: "#db2777",
+  },
+  feedVolume: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: "#7c3aed",
   },
   resetButton: {
     marginTop: 15,
