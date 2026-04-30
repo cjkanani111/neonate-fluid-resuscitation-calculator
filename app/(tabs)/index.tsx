@@ -69,9 +69,11 @@ export default function HomeScreen() {
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
       <ScrollView contentContainerStyle={styles.container}>
-        <Text style={styles.title}>NICU Fluid Calculator</Text>
+        <Text style={styles.title}>
+          Neonate Fluid Resuscitation Calculator
+        </Text>
 
-        <Text>Birth Weight (kg)</Text>
+        <Text>Weight (kg)</Text>
         <TextInput
           style={styles.input}
           keyboardType="numeric"
