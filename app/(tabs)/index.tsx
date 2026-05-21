@@ -362,20 +362,22 @@ const styles = StyleSheet.create({
 
   outputLabel: {
     fontWeight: "600",
-    fontSize: 13,
+    fontSize: 13
   },
 
   hourly: {
-    fontSize: 18,
+    fontSize: 17,
     fontWeight: "bold",
     color: "#db2777",
+    margin: 3
   },
 
   feedVolume: {
-    marginTop: 3,
+    marginTop: 8,
     fontSize: 17,
     fontWeight: "bold",
     color: "#7c3aed",
+    marginTop: 2
   },
 
   resetButton: {
