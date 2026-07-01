@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-
+import { calculateFluids } from "../../utils/calculations";
 export default function HomeScreen() {
   const [weight, setWeight] = useState("");
   const [day, setDay] = useState(1);
@@ -21,53 +21,12 @@ export default function HomeScreen() {
     return !isNaN(w) && w >= 0.5 && w <= 5;
   };
 
-  const calculate = () => {
-    const w = parseFloat(weight);
-    const d = day;
-
-    if (isNaN(w) || !d || !isValidWeight()) return null;
-
-    let perKg;
-
-    if (w < 1.5) {
-      if (d === 1) perKg = 80;
-      else if (d === 2) perKg = 100;
-      else if (d === 3) perKg = 110;
-      else if (d === 4) perKg = 120;
-      else perKg = Math.min(120 + (d - 4) * 10, 180);
-    } else {
-      if (d === 1) perKg = 60;
-      else if (d === 2) perKg = 80;
-      else if (d === 3) perKg = 100;
-      else if (d === 4) perKg = 110;
-      else if (d === 5) perKg = 120;
-      else perKg = Math.min(120 + (d - 5) * 10, 180);
-    }
-
-    const baseTotal = w * perKg;
-
-    let ivHourly = baseTotal / 24;
-
-    if (extra) ivHourly *= 1.1;
-
-    const feed2Hourly = baseTotal / 12;
-
-    const dripFactor = dripType === "macro" ? 20 : 60;
-
-    const dropsPerMinute = Math.ceil(
-      (ivHourly * dripFactor) / 60
-    );
-
-    return {
-      perKg,
-      total: baseTotal,
-      ivHourly,
-      feed2Hourly,
-      dropsPerMinute,
-    };
-  };
-
-  const result = calculate();
+  const result = calculateFluids(
+  weight,
+  day,
+  extra,
+  dripType
+);
 
   const resetCalculator = () => {
     setWeight("");
