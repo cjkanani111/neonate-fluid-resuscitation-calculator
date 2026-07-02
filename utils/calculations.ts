@@ -2,7 +2,8 @@ export function calculateFluids(
   weight: string,
   day: number,
   extra: boolean,
-  dripType: string
+  dripType: string,
+  feedPercent: number
 ) {
   const w = parseFloat(weight);
 
@@ -29,25 +30,49 @@ export function calculateFluids(
 
   const baseTotal = w * perKg;
 
-  let ivHourly = baseTotal / 24;
+// Apply heat-loss correction to TOTAL daily requirement
+const totalDaily = extra ? baseTotal * 1.1 : baseTotal;
 
-  if (extra) {
-    ivHourly *= 1.1;
-  }
+// Maximum possible enteral feed
+const maxFeedDaily = totalDaily;
+const maxFeed2Hourly = maxFeedDaily / 12;
 
-  const feed2Hourly = baseTotal / 12;
+// Selected enteral feed
+const selectedFeedDaily = 
+    (maxFeedDaily * feedPercent) / 100;
 
-  const dripFactor = dripType === "macro" ? 20 : 60;
+const selectedFeed2Hourly =
+    selectedFeedDaily / 12;
 
-  const dropsPerMinute = Math.ceil(
+// Remaining IV requirement
+const remainingIVDaily =
+    totalDaily - selectedFeedDaily;
+
+const ivHourly =
+    remainingIVDaily / 24;
+
+const dripFactor =
+    dripType === "macro" ? 20 : 60;
+
+const dropsPerMinute = Math.ceil(
     (ivHourly * dripFactor) / 60
-  );
+);
 
   return {
     perKg,
-    total: baseTotal,
+
+    totalDaily,
+
+    maxFeedDaily,
+    maxFeed2Hourly,
+
+    selectedFeedDaily,
+    selectedFeed2Hourly,
+
+    remainingIVDaily,
+
     ivHourly,
-    feed2Hourly,
+
     dropsPerMinute,
   };
 }

@@ -15,6 +15,7 @@ export default function HomeScreen() {
   const [day, setDay] = useState(1);
   const [extra, setExtra] = useState(false);
   const [dripType, setDripType] = useState("macro");
+  const [feedPercent, setFeedPercent] = useState(100);
 
   const isValidWeight = () => {
     const w = parseFloat(weight);
@@ -25,7 +26,8 @@ export default function HomeScreen() {
   weight,
   day,
   extra,
-  dripType
+  dripType,
+  feedPercent
 );
 
   const resetCalculator = () => {
@@ -175,7 +177,7 @@ export default function HomeScreen() {
               <Text>{result.perKg.toFixed(1)} mL/kg/day</Text>
 
               <Text>
-                {result.total.toFixed(1)} mL/day
+                {result.totalDaily.toFixed(1)} mL/day
               </Text>
 
               <View style={styles.outputRow}>
@@ -205,7 +207,7 @@ export default function HomeScreen() {
               </Text>
 
               <Text style={styles.feedVolume}>
-                {result.feed2Hourly.toFixed(1)} mL/feed
+                {result.selectedFeed2Hourly.toFixed(1)} mL/feed
               </Text>
             </>
           ) : (
@@ -336,7 +338,6 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: "bold",
     color: "#7c3aed",
-    marginTop: 2
   },
 
   resetButton: {
