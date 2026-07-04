@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import FeedPercentagePicker from "../../components/FeedPercentagePicker";
 import { calculateFluids } from "../../utils/calculations";
 export default function HomeScreen() {
   const [weight, setWeight] = useState("");
@@ -164,8 +165,16 @@ export default function HomeScreen() {
             </Text>
           </TouchableOpacity>
         </View>
+        
+        <Text style={styles.outputLabel}>
+          Enteral (NG) Feed Percentage
+        </Text>
 
-        <View style={styles.result}>
+        <FeedPercentagePicker
+          value={feedPercent}
+          onChange={setFeedPercent}/>
+
+        <View style={styles.result}> 
           {!weight ? (
             <Text>-</Text>
           ) : !isValidWeight() ? (
