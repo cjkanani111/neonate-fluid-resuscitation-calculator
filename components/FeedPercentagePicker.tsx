@@ -11,47 +11,70 @@ type Props = {
   onChange: (value: number) => void;
 };
 
+const percentages = [
+  0, 10, 20, 30, 40,
+  50, 60, 70, 80, 90, 100,
+];
+
 export default function FeedPercentagePicker({
   value,
   onChange,
 }: Props) {
-    return (
-        <View style={styles.container}>
-            <TouchableOpacity
-                style={styles.button}
-                onPress={() => onChange(0)}
-            >
-                <Text style={styles.text}>0%</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-                style={styles.button}
-                onPress={() => onChange(100)}
-            >
-                <Text style={styles.text}>100%</Text>
-            </TouchableOpacity>
-        </View>
-    );
+  return (
+    <View style={styles.container}>
+      {percentages.map((p) => (
+        <TouchableOpacity
+          key={p}
+          style={[
+            styles.button,
+            value === p && styles.selectedButton,
+          ]}
+          onPress={() => onChange(p)}
+        >
+          <Text
+            style={[
+              styles.buttonText,
+              value === p && styles.selectedText,
+            ]}
+          >
+            {p}%
+          </Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
+    flexWrap: "wrap",
     justifyContent: "center",
-    gap: 10,
     marginVertical: 12,
   },
 
   button: {
-    paddingVertical: 10,
-    paddingHorizontal: 20,
-    borderWidth: 1,
+    paddingVertical: 8,
+    paddingHorizontal: 12,
+    margin: 4,
     borderRadius: 8,
-    borderColor: "#999",
+    borderWidth: 1,
+    borderColor: "#cbd5e1",
+    backgroundColor: "#ffffff",
   },
 
-  text: {
-    fontSize: 16,
+  selectedButton: {
+    backgroundColor: "#2563eb",
+    borderColor: "#2563eb",
+  },
+
+  buttonText: {
+    fontSize: 14,
     fontWeight: "600",
+    color: "#111827",
+  },
+
+  selectedText: {
+    color: "#ffffff",
   },
 });
