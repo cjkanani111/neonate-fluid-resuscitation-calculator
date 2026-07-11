@@ -45,7 +45,11 @@ export default function HomeScreen() {
     >
       <ScrollView contentContainerStyle={styles.container}>
         <Text style={styles.title}>
-          Neonate Fluid Resuscitation Calculator
+          NeoFluidSR
+        </Text>
+
+        <Text style={styles.appTitle}>
+          Neonatal Fluid Resuscitation Calculator
         </Text>
 
         <Text>Weight (kg)</Text>
@@ -245,10 +249,22 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontSize: 21,
+    fontSize: 34,
     fontWeight: "bold",
     color: "#2563eb",
-    marginBottom: 16,
+    marginBottom: 2,
+  },
+  appTitle: {
+    fontSize: 17,
+    color: "#6b7280",
+    marginBottom: 2,
+  },
+
+  subtitle: {
+    fontSize: 17,
+    color: "#6b7280",
+    fontWeight: "500",
+    marginBottom: 22,
   },
 
   input: {
