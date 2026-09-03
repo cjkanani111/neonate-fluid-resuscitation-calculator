@@ -1,43 +1,25 @@
 import React from "react";
-import {
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
-} from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 type Props = {
   value: number;
-  onChange: (value: number) => void;
+  onChange: (val: number) => void;
 };
 
-const percentages = [
-  0, 10, 20, 30, 40,
-  50, 60, 70, 80, 90, 100,
-];
+export default function FeedPercentagePicker({ value, onChange }: Props) {
+  // 5 core options for perfect single-row distribution
+  const percentages = [0, 25, 50, 75, 100];
 
-export default function FeedPercentagePicker({
-  value,
-  onChange,
-}: Props) {
   return (
     <View style={styles.container}>
-      {percentages.map((p) => (
+      {percentages.map((percent) => (
         <TouchableOpacity
-          key={p}
-          style={[
-            styles.button,
-            value === p && styles.selectedButton,
-          ]}
-          onPress={() => onChange(p)}
+          key={percent}
+          style={[styles.button, value === percent && styles.activeButton]}
+          onPress={() => onChange(percent)}
         >
-          <Text
-            style={[
-              styles.buttonText,
-              value === p && styles.selectedText,
-            ]}
-          >
-            {p}%
+          <Text style={[styles.buttonText, value === percent && styles.activeText]}>
+            {percent}%
           </Text>
         </TouchableOpacity>
       ))}
@@ -48,33 +30,27 @@ export default function FeedPercentagePicker({
 const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
-    flexWrap: "wrap",
-    justifyContent: "center",
-    marginVertical: 12,
+    justifyContent: "space-between",
+    paddingVertical: 4,
+    marginBottom: 8,
   },
-
   button: {
+    flex: 1,
     paddingVertical: 8,
-    paddingHorizontal: 12,
-    margin: 4,
     borderRadius: 8,
-    borderWidth: 1,
-    borderColor: "#cbd5e1",
-    backgroundColor: "#ffffff",
+    backgroundColor: "#e5e7eb",
+    marginHorizontal: 3,
+    alignItems: "center",
   },
-
-  selectedButton: {
+  activeButton: {
     backgroundColor: "#2563eb",
-    borderColor: "#2563eb",
   },
-
   buttonText: {
-    fontSize: 14,
     fontWeight: "600",
-    color: "#111827",
+    color: "black",
+    fontSize: 13,
   },
-
-  selectedText: {
-    color: "#ffffff",
+  activeText: {
+    color: "white",
   },
 });

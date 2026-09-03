@@ -45,32 +45,32 @@ export default function ResultCard({
 
 const styles = StyleSheet.create({
   card: {
-    borderLeftWidth: 6,
-    borderRadius: 12,
-    padding: 14,
-    marginVertical: 8,
-    elevation: 2,
+    borderLeftWidth: 5,
+    borderRadius: 10,
+    padding: 10, // Reduced from 14 for a tighter fit
+    marginVertical: 4, // Reduced from 8 to bring cards closer
+    elevation: 1,
   },
 
   title: {
-    fontSize: 18,
+    fontSize: 15, // Reduced from 18
     fontWeight: "700",
-    marginBottom: 10,
+    marginBottom: 6, // Reduced from 10
   },
 
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginVertical: 2,
+    marginVertical: 1, // Tighter line spacing
   },
 
   label: {
-    fontSize: 15,
+    fontSize: 13, // Reduced from 15
     color: "#555",
   },
 
   value: {
-    fontSize: 18,
+    fontSize: 15, // Reduced from 18
     fontWeight: "700",
     color: "#111",
   },
