@@ -1,83 +1,77 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import ResultRow from "./ResultRow";
 
-type Props = {
-  result: any;
+type Row = {
+  label?: string;
+  value: string;
 };
 
-export default function ResultCard({ result }: Props) {
-  if (!result) {
-    return (
-      <View style={styles.result}>
-        <Text>-</Text>
-      </View>
-    );
-  }
+type Props = {
+  title: string;
+  accentColor: string;
+  backgroundColor: string;
+  rows: Row[];
+};
 
+export default function ResultCard({
+  title,
+  accentColor,
+  backgroundColor,
+  rows,
+}: Props) {
   return (
-    <View style={styles.result}>
+    <View
+      style={[
+        styles.card,
+        { backgroundColor, borderLeftColor: accentColor },
+      ]}
+    >
+      <Text style={[styles.title, { color: accentColor }]}>
+        {title}
+      </Text>
 
-    <ResultRow
-      label="Total Fluid Requirement"
-      value={`${result.totalDaily.toFixed(1)} mL/day`}
-      highlight
-    />
+      {rows.map((row, index) => (
+        <View key={index} style={styles.row}>
+          {row.label ? (
+            <Text style={styles.label}>{row.label}</Text>
+          ) : null}
 
-    <ResultRow
-      label="IV Rate"
-      value={`${result.ivHourly.toFixed(1)} mL/hr`}
-    />
-
-    <ResultRow
-      label="Drops/min"
-      value={`${result.dropsPerMinute}`}
-    />
-
-    <ResultRow
-      label="Enteral (NG) Feed"
-      value={`${result.selectedFeed2Hourly.toFixed(
-        1
-      )} mL every 2 hr`}
-    />
-  </View>
+          <Text style={styles.value}>{row.value}</Text>
+        </View>
+      ))}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  result: {
-    marginTop: 16,
+  card: {
+    borderLeftWidth: 6,
+    borderRadius: 12,
     padding: 14,
-    backgroundColor: "#fce7f3",
-    borderRadius: 10,
+    marginVertical: 8,
+    elevation: 2,
   },
 
-  outputRow: {
+  title: {
+    fontSize: 18,
+    fontWeight: "700",
+    marginBottom: 10,
+  },
+
+  row: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginTop: 10,
+    marginVertical: 2,
   },
 
-  outputBox: {
-    flex: 1,
+  label: {
+    fontSize: 15,
+    color: "#555",
   },
 
-  outputLabel: {
-    fontWeight: "600",
-    fontSize: 13,
-  },
-
-  hourly: {
-    fontSize: 17,
-    fontWeight: "bold",
-    color: "#db2777",
-    margin: 3,
-  },
-
-  feedVolume: {
-    fontSize: 17,
-    fontWeight: "bold",
-    color: "#7c3aed",
-    marginTop: 2,
+  value: {
+    fontSize: 18,
+    fontWeight: "700",
+    color: "#111",
   },
 });
