@@ -41,3 +41,9 @@ app-example
 # generated native folders
 /ios
 /android
+
+# Build artifacts
+app.apks
+*.aab
+bundletool.jar
+extracted-apks/
