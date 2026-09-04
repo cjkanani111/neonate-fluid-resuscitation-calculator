@@ -9,7 +9,8 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cjkanani.neonatefluidresuscitationcalculator"
     },
     "android": {
       "package": "com.cjkanani.neonatefluidresuscitationcalculator"
