@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Neonate Fluid Resuscitation Calculator",
+    "name": "NeoFluidSR",
     "slug": "neonate-fluid-resuscitation-calculator",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -13,13 +13,18 @@
       "bundleIdentifier": "com.cjkanani.neonatefluidresuscitationcalculator"
     },
     "android": {
-      "package": "com.cjkanani.neonatefluidresuscitationcalculator"
+      "package": "com.cjkanani.neonatefluidresuscitationcalculator",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/icon.png",
+        "backgroundColor": "#FFFFFF"
+      }
     },
     "web": {
       "bundler": "metro"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "expo-build-properties"
     ],
     "extra": {
       "router": {},

@@ -1,5 +1,5 @@
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { View, Text, StyleSheet } from "react-native";
 
 type Row = {
   label?: string;
@@ -46,32 +46,31 @@ export default function ResultCard({
 const styles = StyleSheet.create({
   card: {
     borderLeftWidth: 5,
-    borderRadius: 10,
-    padding: 10, // Reduced from 14 for a tighter fit
-    marginVertical: 4, // Reduced from 8 to bring cards closer
+    borderRadius: 8,
+    padding: 8, // Tighter internal padding
+    marginVertical: 4,
     elevation: 1,
   },
-
   title: {
-    fontSize: 15, // Reduced from 18
+    fontSize: 14, // Scaled down to fit side-by-side
     fontWeight: "700",
-    marginBottom: 6, // Reduced from 10
+    marginBottom: 4,
   },
-
   row: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginVertical: 1, // Tighter line spacing
+    alignItems: "center",
+    marginVertical: 1,
   },
-
   label: {
-    fontSize: 13, // Reduced from 15
+    fontSize: 12,
     color: "#555",
+    flexShrink: 1, // Prevents long labels from pushing values off-screen
   },
-
   value: {
-    fontSize: 15, // Reduced from 18
+    fontSize: 14,
     fontWeight: "700",
     color: "#111",
+    textAlign: "right",
   },
 });

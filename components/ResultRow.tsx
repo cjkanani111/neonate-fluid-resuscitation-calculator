@@ -1,3 +1,4 @@
+import { COLORS } from "../theme/colors";
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 
@@ -38,18 +39,18 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 13,
     fontWeight: "600",
-    color: "#444",
+    color: COLORS.subtext,
   },
 
   value: {
     fontSize: 18,
     fontWeight: "bold",
-    color: "#222",
+    color: COLORS.text,
     marginTop: 2,
   },
 
   highlight: {
-    color: "#2563eb",
+    color: COLORS.primary,
     fontSize: 20,
   },
 });
