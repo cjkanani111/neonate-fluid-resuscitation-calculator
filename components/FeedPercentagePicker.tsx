@@ -7,11 +7,12 @@ type Props = {
 };
 
 export default function FeedPercentagePicker({ value, onChange }: Props) {
-  // 5 core options for perfect single-row distribution
-  const percentages = [0, 25, 50, 75, 100];
+  // Split into 2 rows so all 11 options stay tap-friendly on small screens
+  const topRow = [0, 10, 20, 30, 40, 50];
+  const bottomRow = [60, 70, 80, 90, 100];
 
-  return (
-    <View style={styles.container}>
+  const renderRow = (percentages: number[]) => (
+    <View style={styles.row}>
       {percentages.map((percent) => (
         <TouchableOpacity
           key={percent}
@@ -25,21 +26,31 @@ export default function FeedPercentagePicker({ value, onChange }: Props) {
       ))}
     </View>
   );
+
+  return (
+    <View style={styles.container}>
+      {renderRow(topRow)}
+      {renderRow(bottomRow)}
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
   container: {
-    flexDirection: "row",
-    justifyContent: "space-between",
     paddingVertical: 4,
     marginBottom: 8,
+    gap: 6,
+  },
+  row: {
+    flexDirection: "row",
+    justifyContent: "space-between",
   },
   button: {
     flex: 1,
-    paddingVertical: 8,
+    paddingVertical: 7,
     borderRadius: 8,
     backgroundColor: "#e5e7eb",
-    marginHorizontal: 3,
+    marginHorizontal: 2,
     alignItems: "center",
   },
   activeButton: {
@@ -48,7 +59,7 @@ const styles = StyleSheet.create({
   buttonText: {
     fontWeight: "600",
     color: "black",
-    fontSize: 13,
+    fontSize: 12,
   },
   activeText: {
     color: "white",
