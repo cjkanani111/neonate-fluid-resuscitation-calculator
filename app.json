@@ -35,6 +35,9 @@
         }
       ]
     ],
+    "experiments": {
+      "baseUrl": "/neonate-fluid-resuscitation-calculator"
+    },
     "extra": {
       "router": {},
       "eas": {
